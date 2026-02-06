@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Development Digital Product Blueprint (Beginner) — Gumroad</title>
+  <style>
+    :root{
+      --bg:#0b1f14;
+      --panel:#0f2a1b;
+      --card:#ffffff;
+      --muted:#e7efe9;
+      --muted2:#cfe0d6;
+      --text:#0b1f14;
+      --accent:#1f7a4b;
+      --accent2:#155a37;
+      --border:#d8e6de;
+      --shadow:0 10px 28px rgba(0,0,0,.18);
+      --radius:16px;
+      --radius2:12px;
+      --focus:0 0 0 3px rgba(31,122,75,.25);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:linear-gradient(180deg, #06150d, var(--bg));
+      color:#fff;
+      min-height:100vh;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:16px;
+    }
+    .header{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      padding:16px 16px 12px;
+      box-shadow:var(--shadow);
+    }
+    .titleRow{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .hgroup h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .hgroup p{
+      margin:6px 0 0;
+      color:rgba(255,255,255,.82);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .badgeRow{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+      margin-top:4px;
+    }
+    .pill{
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .layout{
+      display:flex;
+      gap:14px;
+      margin-top:14px;
+      min-height:560px;
+    }
+    .nav{
+      width:30%;
+      min-width:260px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+    .main{
+      width:70%;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .navTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .navTop .small{
+      font-size:12px;
+      color:rgba(255,255,255,.82);
+      line-height:1.25;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:13px;
+      cursor:pointer;
+      transition:transform .04s ease, background .12s ease, border-color .12s ease;
+      width:100%;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .btn:hover{background:rgba(255,255,255,.12)}
+    .btn:active{transform:translateY(1px)}
+    .btn:focus{outline:none; box-shadow:var(--focus)}
+    .btnPrimary{
+      background:linear-gradient(180deg, rgba(31,122,75,.95), rgba(21,90,55,.95));
+      border-color:rgba(255,255,255,.18);
+      font-weight:700;
+    }
+    .btnPrimary:hover{background:linear-gradient(180deg, rgba(31,122,75,1), rgba(21,90,55,1))}
+    .btnIcon{
+      width:26px; height:26px;
+      display:grid; place-items:center;
+      border-radius:10px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      flex:0 0 auto;
+      font-size:14px;
+    }
+    .btn .right{
+      display:flex; align-items:center; gap:8px;
+      color:rgba(255,255,255,.78);
+      font-size:12px;
+      flex:0 0 auto;
+    }
+    .navList{display:flex; flex-direction:column; gap:8px}
+    .subNote{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,.12);
+      color:rgba(255,255,255,.78);
+      font-size:12px;
+      line-height:1.4;
+    }
+
+    /* Panels */
+    .panelWrap{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      overflow:auto; /* allow full scrolling */
+      padding-right:6px;
+    }
+    .panelWrap::-webkit-scrollbar{width:10px}
+    .panelWrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16); border-radius:999px}
+    .panelWrap::-webkit-scrollbar-track{background:rgba(0,0,0,.12); border-radius:999px}
+
+    .panel{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,.10);
+    }
+    .panel h2{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .panel p{
+      margin:8px 0;
+      font-size:13px;
+      line-height:1.45;
+      color:#163020;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns:1.1fr .9fr .9fr;
+      gap:10px;
+    }
+    @media (max-width: 980px){
+      .layout{flex-direction:column}
+      .nav,.main{width:100%}
+      .grid2,.grid3{grid-template-columns:1fr}
+      .nav{min-width:unset}
+    }
+
+    label{
+      display:block;
+      font-size:12px;
+      color:#163020;
+      margin-bottom:6px;
+      font-weight:700;
+    }
+    .input, select, textarea{
+      width:100%;
+      border:1px solid #cfe0d6;
+      border-radius:12px;
+      padding:10px 10px;
+      font-size:13px;
+      outline:none;
+      background:#fff;
+      color:#0b1f14;
+    }
+    .input:focus, select:focus, textarea:focus{box-shadow:var(--focus); border-color:#9fcab4}
+    .hint{
+      font-size:12px;
+      color:#3b5b49;
+      margin-top:6px;
+      line-height:1.35;
+    }
+
+    .kpiRow{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 980px){
+      .kpiRow{grid-template-columns:1fr}
+    }
+    .kpi{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:linear-gradient(180deg, #ffffff, #f6fbf8);
+    }
+    .kpi .k{
+      font-size:12px;
+      color:#355a46;
+      font-weight:700;
+    }
+    .kpi .v{
+      font-size:20px;
+      margin-top:6px;
+      font-weight:900;
+      letter-spacing:.2px;
+      color:#0b1f14;
+    }
+    .kpi .s{
+      font-size:12px;
+      color:#3b5b49;
+      margin-top:6px;
+      line-height:1.25;
+    }
+
+    .chartBox{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+    }
+    .chartTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .chartTop .ctitle{
+      font-weight:900;
+      font-size:13px;
+      color:#0b1f14;
+    }
+    .miniMeta{
+      font-size:12px;
+      color:#3b5b49;
+    }
+    .svgWrap{
+      width:100%;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid #e6f0ea;
+      background:linear-gradient(180deg,#f7fbf8,#ffffff);
+    }
+    .divider{
+      height:1px;
+      background:var(--border);
+      margin:12px 0;
+    }
+
+    /* Lists */
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .item{
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .itemHead{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      cursor:pointer;
+      user-select:none;
+      background:linear-gradient(180deg,#ffffff,#f7fbf8);
+    }
+    .itemHead:focus{outline:none; box-shadow:var(--focus)}
+    .itemLeft{
+      display:flex; align-items:flex-start; gap:10px;
+      min-width:0;
+    }
+    .rank{
+      width:30px; height:30px;
+      display:grid; place-items:center;
+      border-radius:10px;
+      font-weight:900;
+      color:#fff;
+      background:linear-gradient(180deg,var(--accent),var(--accent2));
+      flex:0 0 auto;
+    }
+    .itemTitle{
+      font-weight:900;
+      font-size:13px;
+      color:#0b1f14;
+      line-height:1.2;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:560px;
+    }
+    .itemSub{
+      font-size:12px;
+      color:#3b5b49;
+      margin-top:4px;
+    }
+    .chev{
+      font-size:14px;
+      color:#355a46;
+      flex:0 0 auto;
+    }
+    .itemBody{
+      display:none;
+      padding:12px;
+      border-top:1px solid var(--border);
+      background:#fff;
+    }
+    .pillMini{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border:1px solid #d9e7df;
+      border-radius:999px;
+      background:#f6fbf8;
+      font-size:12px;
+      color:#173523;
+      margin:0 8px 8px 0;
+      flex-wrap:wrap;
+    }
+    .mutedNote{
+      font-size:12px;
+      color:#3b5b49;
+      line-height:1.35;
+      margin-top:6px;
+    }
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      border-bottom:1px solid #e6f0ea;
+      font-size:13px;
+      vertical-align:top;
+      text-align:left;
+    }
+    .table th{
+      background:#f6fbf8;
+      font-size:12px;
+      color:#2f5541;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+    .table tr:last-child td{border-bottom:none}
+    .urlCell a{word-break:break-all}
+    .smallLink{font-size:12px}
+
+    /* Prompt boxes */
+    .promptBox{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      overflow:hidden;
+    }
+    .promptTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      background:#f6fbf8;
+      border-bottom:1px solid var(--border);
+      flex-wrap:wrap;
+    }
+    .promptTop .pt{
+      font-weight:900;
+      font-size:13px;
+      color:#0b1f14;
+    }
+    .copyBtn{
+      appearance:none;
+      border:1px solid #cfe0d6;
+      background:#fff;
+      color:#0b1f14;
+      padding:8px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:12px;
+      font-weight:800;
+    }
+    .copyBtn:hover{background:#f7fbf8}
+    .copyBtn:focus{outline:none; box-shadow:var(--focus)}
+    textarea{
+      border:none;
+      border-radius:0;
+      padding:12px;
+      resize:vertical;
+      min-height:140px;
+      max-height:280px;
+      font-family:var(--mono);
+      font-size:12px;
+      line-height:1.35;
+      overflow:auto; /* ensure fits in box */
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,.78);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:12px;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .18s ease, transform .18s ease;
+      z-index:9999;
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header" role="banner" aria-label="Blueprint header">
+      <div class="titleRow">
+        <div class="hgroup">
+          <h1>Personal Development Digital Product Blueprint (Beginner)</h1>
+          <p>
+            Professional &amp; clean, dark-green + white UI. Built for Gumroad selling with paid ads.
+            Use the dashboard to estimate revenue and pick a product format, then use the tabs to generate titles, competitors, domains, blog ideas, a checklist, and resources.
+          </p>
+        </div>
+        <div class="badgeRow" aria-label="Quiz summary badges">
+          <span class="pill">Niche: Personal Development</span>
+          <span class="pill">Skill: Beginner</span>
+          <span class="pill">Goal: Generate Income</span>
+          <span class="pill">Platform: Gumroad</span>
+          <span class="pill">Promo: Paid Ads</span>
+          <span class="pill">Theme: Professional &amp; Clean</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout" role="main">
+      <!-- LEFT NAV (30%) -->
+      <aside class="nav" aria-label="Navigation">
+        <div class="navTop">
+          <div class="small">
+            Tabs are <b>click-to-open</b> and <b>click-again-to-close</b>.<br/>
+            If nothing is open, you’ll see the <b>Main Dashboard</b>.
+          </div>
+          <button class="btn btnPrimary" id="btnDashboard" type="button" aria-label="Open main dashboard">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">🏠</span>
+              Main Dashboard
+            </span>
+            <span class="right">Default</span>
+          </button>
+        </div>
+
+        <div class="navList" role="navigation" aria-label="Blueprint tabs">
+          <button class="btn" type="button" data-target="pTitles" aria-controls="pTitles" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">🧩</span>
+              10 Digital Product Titles
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+
+          <button class="btn" type="button" data-target="pCompetitors" aria-controls="pCompetitors" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">🧭</span>
+              10 Competitors (not big, well-known brands)
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+
+          <button class="btn" type="button" data-target="pDomains" aria-controls="pDomains" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">🌿</span>
+              10 Domains/brand names to Choose From
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+
+          <button class="btn" type="button" data-target="pBlogs" aria-controls="pBlogs" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">📝</span>
+              10 Blog Ideas (for initial blog postings)
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+
+          <button class="btn" type="button" data-target="pChecklist" aria-controls="pChecklist" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">✅</span>
+              Step-by-Step Checklist
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+
+          <button class="btn" type="button" data-target="pResources" aria-controls="pResources" aria-expanded="false">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <span class="btnIcon" aria-hidden="true">🧰</span>
+              Resources
+            </span>
+            <span class="right">Open/Close</span>
+          </button>
+        </div>
+
+        <div class="subNote">
+          <b>Notes on “Google monthly searches”:</b><br/>
+          The estimates shown are rounded directional numbers to help you rank ideas quickly. For a precise read, verify in a keyword tool (links provided inside each tab).
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN (70%) -->
+      <section class="main" aria-label="Content area">
+        <div class="panelWrap" id="panelWrap">
+
+          <!-- DASHBOARD (DEFAULT) -->
+          <div class="panel" id="pDashboard" aria-label="Main Dashboard">
+            <h2>Main Dashboard</h2>
+            <p>
+              <b>Summary:</b> You’re building a <b>beginner-friendly personal development digital product</b> that can sell on <b>Gumroad</b> with <b>paid ads</b>.
+              Best early offers: <b>digital planner / habit tracker / journal templates</b> or a <b>simple guided eBook</b> that leads to a higher-tier product.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="grid3" aria-label="Inputs">
+              <div>
+                <label for="productFormat">Digital product format (for Resources tab)</label>
+                <select id="productFormat" aria-label="Select digital product format">
+                  <option value="digital_planner" selected>Digital Planner</option>
+                  <option value="digital_journal">Digital Journal</option>
+                  <option value="spreadsheet">Spreadsheet Template</option>
+                  <option value="ebook">eBook</option>
+                  <option value="ai_guide">AI-Powered Educational Guide</option>
+                  <option value="web_app">Web App (simple web application)</option>
+                </select>
+                <div class="hint">This selection controls which build prompts appear in <b>Resources</b>.</div>
+              </div>
+
+              <div>
+                <label for="price">Planned price of first digital product (USD)</label>
+                <input class="input" id="price" type="number" min="1" step="0.5" value="19" inputmode="decimal" aria-label="Planned price in dollars" />
+                <div class="hint">Example beginner price points: $9–$29.</div>
+              </div>
+
+              <div>
+                <label for="traffic">Estimated daily traffic (visitors/day)</label>
+                <input class="input" id="traffic" type="number" min="0" step="10" value="120" inputmode="numeric" aria-label="Estimated daily traffic" />
+                <div class="hint">Traffic can be from ads, social posts, email, or SEO.</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid2" aria-label="Conversion and calculator">
+              <div>
+                <label for="cr">Average conversion rate (default 2%)</label>
+                <input class="input" id="cr" type="number" min="0" max="100" step="0.25" value="2" inputmode="decimal" aria-label="Conversion rate percent" />
+                <div class="hint">
+                  Formula: <b>Monthly Revenue</b> = (Daily Traffic × Conversion Rate × Price × 30).<br/>
+                  Tip: 1–3% is common for many cold audiences; improve with a better landing page + offer.
+                </div>
+              </div>
+
+              <div class="kpiRow" aria-label="KPI metrics">
+                <div class="kpi">
+                  <div class="k">Monthly Visitors</div>
+                  <div class="v" id="kpiMonthlyVisitors">—</div>
+                  <div class="s">Traffic × 30</div>
+                </div>
+                <div class="kpi">
+                  <div class="k">Monthly Sales</div>
+                  <div class="v" id="kpiMonthlySales">—</div>
+                  <div class="s">Visitors × CR</div>
+                </div>
+                <div class="kpi">
+                  <div class="k">Estimated Monthly Revenue</div>
+                  <div class="v" id="kpiMonthlyRevenue">—</div>
+                  <div class="s">Sales × Price</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="chartBox" aria-label="Live chart">
+              <div class="chartTop">
+                <div class="ctitle">Live Revenue Chart</div>
+                <div class="miniMeta">
+                  Updates instantly when you change <b>Price</b>, <b>Traffic</b>, or <b>Conversion Rate</b>.
+                </div>
+              </div>
+
+              <div class="svgWrap" aria-label="Revenue bar chart container">
+                <svg id="revChart" viewBox="0 0 740 160" width="100%" height="160" role="img" aria-label="Monthly revenue bar chart">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#1f7a4b" stop-opacity="0.95"></stop>
+                      <stop offset="100%" stop-color="#155a37" stop-opacity="0.95"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- grid -->
+                  <g id="grid" opacity="0.25" stroke="#0b1f14" stroke-width="1">
+                    <line x1="40" y1="20" x2="720" y2="20"></line>
+                    <line x1="40" y1="55" x2="720" y2="55"></line>
+                    <line x1="40" y1="90" x2="720" y2="90"></line>
+                    <line x1="40" y1="125" x2="720" y2="125"></line>
+                  </g>
+                  <!-- axis labels -->
+                  <g fill="#0b1f14" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+                    <text x="40" y="148">0</text>
+                    <text x="655" y="148" text-anchor="end" id="chartMaxLabel">Max</text>
+                    <text x="40" y="16">Revenue</text>
+                  </g>
+                  <!-- bar -->
+                  <rect id="bar" x="40" y="125" width="0" height="0" fill="url(#g1)" rx="12"></rect>
+                  <!-- value label -->
+                  <g fill="#0b1f14" font-size="13" font-weight="900" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+                    <text x="40" y="38" id="chartValue">$0</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="hint" id="dashAdvice" style="margin-top:10px;">—</div>
+            </div>
+          </div>
+
+          <!-- DIGITAL PRODUCT TITLES -->
+          <div class="panel" id="pTitles" style="display:none;" aria-label="10 Digital Product Titles">
+            <h2>10 Digital Product Titles (ranked best → least by estimated monthly searches)</h2>
+            <p>
+              Click any title to view an estimated monthly search level and suggested “sales angle.”<br/>
+              <span class="smallLink">Verify: <a href="https://ahrefs.com/keyword-generator" target="_blank" rel="noopener">Ahrefs Free Keyword Generator</a> · <a href="https://www.seoreviewtools.com/free-keyword-search-volume-checker/" target="_blank" rel="noopener">SEOReviewTools Volume Checker</a></span>
+            </p>
+
+            <div class="list" id="titlesList" aria-label="Titles list"></div>
+
+            <div class="mutedNote">
+              <b>How to use:</b> Pick your top 1–2 ideas, then create a “starter” product and a “premium” upsell.
+              Example: starter = $9–$19 template; premium = $49–$99 bundle + mini-course.
+            </div>
+          </div>
+
+          <!-- COMPETITORS -->
+          <div class="panel" id="pCompetitors" style="display:none;" aria-label="Competitors">
+            <h2>10 Competitors (indie/smaller digital product sellers in this niche)</h2>
+            <p>
+              Each link goes directly to a product page selling a personal development template/journal/planner (digital product). Use these for feature ideas and positioning.
+            </p>
+
+            <table class="table" aria-label="Competitors table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">#</th>
+                  <th>Competitor / Product</th>
+                  <th style="width:34%;">URL</th>
+                  <th style="width:26%;">What they sell (quick notes)</th>
+                </tr>
+              </thead>
+              <tbody id="competitorsTable"></tbody>
+            </table>
+
+            <div class="mutedNote">
+              <b>Competitive advantage for you (beginner-friendly):</b> Simple onboarding + clear outcomes + fewer features, done better.
+              Build a “one-page” sales promise: <i>“In 7 days, get clarity + a plan + daily habits.”</i>
+            </div>
+          </div>
+
+          <!-- DOMAINS -->
+          <div class="panel" id="pDomains" style="display:none;" aria-label="Domains and brand names">
+            <h2>10 Domains / Brand Names to Choose From</h2>
+            <p>Short, clean, “personal growth” friendly names. Always check availability.</p>
+
+            <table class="table" aria-label="Domains table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">#</th>
+                  <th>Brand / Domain Idea</th>
+                  <th style="width:38%;">Best for</th>
+                </tr>
+              </thead>
+              <tbody id="domainsTable"></tbody>
+            </table>
+
+            <div class="mutedNote">
+              Tip: If the .com is taken, consider <b>.co</b>, <b>.io</b>, or <b>.app</b> (if doing a web app). Keep it easy to say and spell.
+            </div>
+          </div>
+
+          <!-- BLOG IDEAS -->
+          <div class="panel" id="pBlogs" style="display:none;" aria-label="Blog ideas">
+            <h2>10 Blog Ideas (ranked best → least by estimated monthly searches)</h2>
+            <p>
+              Click a blog idea to see an estimated search level and recommended CTA (call-to-action).<br/>
+              <span class="smallLink">Verify: <a href="https://ahrefs.com/keyword-generator" target="_blank" rel="noopener">Ahrefs Free Keyword Generator</a> · <a href="https://www.seoreviewtools.com/free-keyword-search-volume-checker/" target="_blank" rel="noopener">SEOReviewTools Volume Checker</a></span>
+            </p>
+
+            <div class="list" id="blogsList" aria-label="Blog ideas list"></div>
+
+            <div class="mutedNote">
+              Beginner SEO strategy: Publish 10 posts that each target <b>one</b> keyword, then run ads to the best-performing post + offer.
+            </div>
+          </div>
+
+          <!-- CHECKLIST -->
+          <div class="panel" id="pChecklist" style="display:none;" aria-label="Step-by-Step Checklist">
+            <h2>Step-by-Step Checklist</h2>
+            <p>Use this to go from idea → product → Gumroad listing → paid ads.</p>
+
+            <table class="table" aria-label="Checklist table">
+              <thead>
+                <tr>
+                  <th style="width:32px;">#</th>
+                  <th>Action</th>
+                  <th style="width:40%;">What “done” looks like</th>
+                </tr>
+              </thead>
+              <tbody id="checklistTable"></tbody>
+            </table>
+
+            <div class="mutedNote">
+              Fast path: Build one product in 7–14 days, launch, then improve with customer feedback.
+            </div>
+          </div>
+
+          <!-- RESOURCES -->
+          <div class="panel" id="pResources" style="display:none;" aria-label="Resources">
+            <h2>Resources</h2>
+            <p>
+              Build instructions + AI prompts (kept short so they fit inside the boxes). Choose your product format on the Dashboard to update prompts.
+            </p>
+
+            <div class="grid2" aria-label="Resource links">
+              <div class="kpi">
+                <div class="k">Keyword / Demand Check (free)</div>
+                <div class="s">
+                  <a href="https://ahrefs.com/keyword-generator" target="_blank" rel="noopener">Ahrefs Keyword Generator</a><br/>
+                  <a href="https://www.seoreviewtools.com/free-keyword-search-volume-checker/" target="_blank" rel="noopener">SEOReviewTools Search Volume Checker</a>
+                </div>
+              </div>
+              <div class="kpi">
+                <div class="k">Sell + Deliver</div>
+                <div class="s">
+                  <a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad</a><br/>
+                  <span style="display:block; margin-top:6px;">
+                    Tip: Keep a single offer page + 3 bullet benefits + 5 screenshots.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="promptBox" aria-label="Build instructions and prompts">
+              <div class="promptTop">
+                <div class="pt" id="promptTitle">Build Instructions + AI Prompt</div>
+                <button class="copyBtn" type="button" id="copyPromptBtn" aria-label="Copy prompt text">Copy all text</button>
+              </div>
+              <textarea id="promptText" readonly aria-label="Prompt text area"></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="promptBox" aria-label="Landing page prompt">
+              <div class="promptTop">
+                <div class="pt">Landing Page Prompt (Hostinger AI Website Builder)</div>
+                <button class="copyBtn" type="button" id="copyLandingBtn" aria-label="Copy landing page prompt">Copy all text</button>
+              </div>
+              <textarea id="landingText" readonly aria-label="Landing prompt text area"></textarea>
+            </div>
+
+            <div class="mutedNote">
+              <b>If you selected “Web App”:</b> You’ll see <b>two options</b> inside the prompt: build with <b>Hostinger Horizons</b> or with <b>Google Antigravity</b> (step-by-step).
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+  // -----------------------------
+  // Data (ranked best -> least)
+  // -----------------------------
+  // Notes: "estMonthly" are directional, rounded estimates to help ranking quickly.
+  // Verify with keyword tools linked in the UI.
+  const digitalProductTitles = [
+    { title:"Habit Tracker Digital Planner (Printable + iPad)", keyword:"habit tracker", estMonthly:60000, angle:"Position as a 7-day consistency reset with a simple daily scorecard." },
+    { title:"Digital Planner for Goal Setting (12-Week Sprint)", keyword:"goal setting planner", estMonthly:22000, angle:"Sell outcomes: clarity + weekly plan + review loop. Include templates for weekly review." },
+    { title:"Notion Habit Tracker + Daily Routine Dashboard", keyword:"notion habit tracker", estMonthly:18000, angle:"Emphasize ‘one dashboard’ + quick add buttons + weekly progress views." },
+    { title:"Gratitude Journal (Digital) + Reflection Prompts", keyword:"gratitude journal", estMonthly:14000, angle:"Market as stress-reduction + mindset; include daily + weekly reflection pages." },
+    { title:"Morning Routine Planner (PDF + Notion version)", keyword:"morning routine", estMonthly:12000, angle:"Bundle routines + habit checklist + ‘start small’ plan for beginners." },
+    { title:"Weekly Life Planner Template (Simple & Minimal)", keyword:"weekly planner", estMonthly:11000, angle:"Sell as ‘minimal planning for busy people’ with 1-page weekly view." },
+    { title:"Self-Discipline Starter Kit (Planner + Mini Guide)", keyword:"self discipline", estMonthly:9000, angle:"Package as a starter kit with 10 micro-habits and a tracking sheet." },
+    { title:"Productivity Planner (Beginner-Friendly)", keyword:"productivity planner", estMonthly:8000, angle:"Avoid complexity: 3 priorities/day + time blocks + end-of-day review." },
+    { title:"Mood Tracker + Mindset Journal Template", keyword:"mood tracker", estMonthly:7000, angle:"Add ‘mood → trigger → action’ prompts; simple charts in a spreadsheet version." },
+    { title:"30-Day Personal Growth Challenge (Workbook + Tracker)", keyword:"30 day challenge", estMonthly:6000, angle:"Sell a guided challenge with daily prompts + a progress tracker and rewards." }
+  ];
+
+  const blogIdeas = [
+    { title:"How to Build a Morning Routine That Actually Sticks (Beginner Plan)", keyword:"morning routine", estMonthly:12000, cta:"Offer a free 1-page routine tracker → upsell your planner." },
+    { title:"Habit Tracker: The Simple Method to Stay Consistent for 30 Days", keyword:"habit tracker", estMonthly:60000, cta:"CTA: ‘Get the Habit Tracker Template’ (starter price)." },
+    { title:"Goal Setting for Beginners: A 12-Week Sprint You Can Finish", keyword:"goal setting", estMonthly:30000, cta:"CTA: ‘Download the 12-Week Planner’ (bundle)." },
+    { title:"Gratitude Journaling: Daily Prompts for Stress and Clarity", keyword:"gratitude journal", estMonthly:14000, cta:"CTA: ‘Get the Digital Gratitude Journal’ (low price / pay-what-you-want)." },
+    { title:"Notion Habit Tracker Setup: One Dashboard, Zero Overwhelm", keyword:"notion habit tracker", estMonthly:18000, cta:"CTA: Notion template demo + purchase link." },
+    { title:"Weekly Planning: The 3-Step System for Busy People", keyword:"weekly planner", estMonthly:11000, cta:"CTA: ‘Weekly Planner Template’ + checklist." },
+    { title:"Self-Discipline Without Burnout: The ‘Tiny Commitments’ Approach", keyword:"self discipline", estMonthly:9000, cta:"CTA: ‘Self-Discipline Starter Kit’ (planner + mini guide)." },
+    { title:"Productivity Planner vs. To-Do List: Which Works Better?", keyword:"productivity planner", estMonthly:8000, cta:"CTA: ‘Minimal Productivity Planner’ (beginner)." },
+    { title:"Mood Tracking: How to Spot Patterns and Feel Better Faster", keyword:"mood tracker", estMonthly:7000, cta:"CTA: Mood tracker sheet + journal prompts bundle." },
+    { title:"30-Day Personal Growth Challenge: A Plan You’ll Finish", keyword:"30 day challenge", estMonthly:6000, cta:"CTA: ‘30-Day Challenge Workbook’ (gamified)." }
+  ];
+
+  const competitors = [
+    { name:"Easlo — Habit Tracker (Notion)", url:"https://easlo.gumroad.com/l/DEnNV", notes:"Notion habit tracker template; simple positioning and clean copy." },
+    { name:"NestRoom — Ultimate Habit Tracker (Sheets)", url:"https://nestroom.gumroad.com/l/habit-tracker", notes:"Google Sheets habit tracker; focuses on visualization and progress." },
+    { name:"Maria Whitsett — Personal Growth Planner", url:"https://mariawhitsett.gumroad.com/l/vlvnx", notes:"Personal growth planner with multiple templates (habits, gratitude, etc.)." },
+    { name:"Creyo — 12 Week Sprint Digital Planner", url:"https://creyo.gumroad.com/l/12-week-planner?a=450991379", notes:"12-week planning system; strong execution + review loop." },
+    { name:"OrganizedDashboard — Gamified Habit Tracker", url:"https://organizeddashboard.gumroad.com/l/upvxol", notes:"Gamified tracking; ‘track your day like a game’ hook." },
+    { name:"The Organized Notebook — Ultimate Digital Journal (Notion)", url:"https://theorganizednotebook.gumroad.com/l/ultimate-digital-journal-notion-template", notes:"All-in-one digital journal; lots of prompts; clear value framing." },
+    { name:"SimplyNotion — Gratitude Journal (Notion)", url:"https://simplynotionstore.gumroad.com/l/gratitudejournal", notes:"Gratitude journal template; clean wellbeing angle." },
+    { name:"Notion Avenue — Ultimate Life Planner", url:"https://notionavenue.gumroad.com/l/ultimatelifeplanner", notes:"All-in-one life planner; modular pages (vision, plan, wellbeing)." },
+    { name:"Oi Design Lab — Free Gratitude Journal (Notion)", url:"https://oidesignlabnyc.gumroad.com/l/FreeGratitudeJournal", notes:"Free template lead magnet approach; good for list building." },
+    { name:"ChaiManotion — Digital Journal (Notion)", url:"https://chaimanotion.gumroad.com/l/digital-journal", notes:"Journal navigation + quick-add; focuses on usability and structure." }
+  ];
+
+  const domains = [
+    { brand:"GreenGrowthKit", bestFor:"Planner bundles + beginner challenges (clean, memorable)." },
+    { brand:"HabitHarmonyLab", bestFor:"Habit tracking templates + weekly planning system." },
+    { brand:"ClaritySprint", bestFor:"12-week goal sprint planners + accountability." },
+    { brand:"SimpleSelfReset", bestFor:"7–30 day ‘reset’ challenges + starter kits." },
+    { brand:"DailyMomentumCo", bestFor:"Morning routine + productivity templates." },
+    { brand:"CalmProgressStudio", bestFor:"Gratitude + mood + reflection products." },
+    { brand:"AlignedWeek", bestFor:"Weekly planning templates + minimal approach." },
+    { brand:"FocusAndFlourish", bestFor:"Productivity + personal growth combo offers." },
+    { brand:"BetterDaysBlueprint", bestFor:"Beginner-friendly guides + checklists." },
+    { brand:"TheMicroHabitMethod", bestFor:"Tiny habits system + trackers + mini course." }
+  ];
+
+  const checklist = [
+    { action:"Pick ONE core outcome and ONE buyer", done:"Example: ‘Busy beginners who want consistency’ + habit tracker template." },
+    { action:"Choose product format + tool", done:"Notion template / PDF planner / spreadsheet / eBook / simple web app." },
+    { action:"Draft the skeleton (pages/tabs)", done:"Daily, weekly, monthly, review, goal pages; keep it minimal." },
+    { action:"Create the MVP in 1–2 days", done:"A usable first version you can sell (not perfect)." },
+    { action:"Add onboarding", done:"One-page ‘Start Here’ with 3 steps + screenshots." },
+    { action:"Create 6–10 screenshots", done:"Show dashboard, daily page, weekly page, tracking, results." },
+    { action:"Write the Gumroad listing", done:"Headline + 3 benefits + who it’s for + what’s included + FAQ." },
+    { action:"Set beginner pricing", done:"Starter $9–$19; bundle $29–$49; premium $79–$149." },
+    { action:"Build a simple landing page", done:"Same message as Gumroad, plus a clear CTA and testimonial space." },
+    { action:"Create a lead magnet", done:"Free 1-page tracker or 7 prompts to capture emails." },
+    { action:"Launch with a small ad test", done:"$5–$20/day for 3–5 days; test 2 creatives + 2 headlines." },
+    { action:"Improve based on data", done:"If clicks but no sales: fix offer + page. If no clicks: fix ad creative." }
+  ];
+
+  // -----------------------------
+  // Utilities
+  // -----------------------------
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function money(n){
+    if (!isFinite(n)) return "$0";
+    return n.toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0});
+  }
+  function num(n){
+    if (!isFinite(n)) return "0";
+    return n.toLocaleString(undefined,{maximumFractionDigits:0});
+  }
+
+  function showToast(msg){
+    const t = $("#toast");
+    t.textContent = msg || "Copied!";
+    t.classList.add("show");
+    setTimeout(()=>t.classList.remove("show"), 1100);
+  }
+
+  async function copyText(text){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast("Copied to clipboard");
+    } catch(e){
+      // Fallback
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position="fixed";
+      ta.style.left="-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Copied");
+    }
+  }
+
+  // -----------------------------
+  // Navigation (click open/close)
+  // -----------------------------
+  const panels = ["pDashboard","pTitles","pCompetitors","pDomains","pBlogs","pChecklist","pResources"];
+
+  function closeAllPanels(){
+    panels.forEach(id=>{
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+
+  function setNavExpanded(targetId, expanded){
+    $$("[data-target]").forEach(btn=>{
+      const isThis = btn.getAttribute("data-target") === targetId;
+      if (isThis){
+        btn.setAttribute("aria-expanded", expanded ? "true":"false");
+        btn.style.background = expanded ? "rgba(255,255,255,.14)" : "rgba(255,255,255,.08)";
+        btn.style.borderColor = expanded ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.18)";
+      } else {
+        btn.setAttribute("aria-expanded","false");
+        btn.style.background = "rgba(255,255,255,.08)";
+        btn.style.borderColor = "rgba(255,255,255,.18)";
+      }
+    });
+  }
+
+  function openPanel(targetId){
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const isOpen = target.style.display !== "none" && target.style.display !== "";
+    // If clicked panel is already open, close it and return to dashboard.
+    if (isOpen){
+      closeAllPanels();
+      document.getElementById("pDashboard").style.display = "block";
+      setNavExpanded(targetId, false);
+      $("#panelWrap").scrollTop = 0;
+      return;
+    }
+
+    closeAllPanels();
+    target.style.display = "block";
+    setNavExpanded(targetId, true);
+    $("#panelWrap").scrollTop = 0;
+  }
+
+  $("#btnDashboard").addEventListener("click", ()=>{
+    closeAllPanels();
+    document.getElementById("pDashboard").style.display = "block";
+    setNavExpanded("", false);
+    $("#panelWrap").scrollTop = 0;
+  });
+
+  $$("[data-target]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      openPanel(btn.getAttribute("data-target"));
+    });
+  });
+
+  // Default: show dashboard only
+  closeAllPanels();
+  $("#pDashboard").style.display = "block";
+
+  // -----------------------------
+  // Dashboard calculation + live chart
+  // -----------------------------
+  function calc(){
+    const price = Math.max(0, parseFloat($("#price").value || "0"));
+    const traffic = Math.max(0, parseFloat($("#traffic").value || "0"));
+    const crPct = Math.max(0, Math.min(100, parseFloat($("#cr").value || "0")));
+    const cr = crPct / 100;
+
+    const monthlyVisitors = traffic * 30;
+    const monthlySales = monthlyVisitors * cr;
+    const monthlyRevenue = monthlySales * price;
+
+    $("#kpiMonthlyVisitors").textContent = num(monthlyVisitors);
+    $("#kpiMonthlySales").textContent = num(monthlySales);
+    $("#kpiMonthlyRevenue").textContent = money(monthlyRevenue);
+
+    // Advice
+    let advice = "";
+    if (monthlyVisitors < 500){
+      advice = "Traffic is low. If you’re using paid ads, start with a small test and improve your offer/landing page before scaling.";
+    } else if (monthlyRevenue < 300){
+      advice = "Revenue is modest. Increase conversion (better page + clearer offer) or raise AOV (bundle + upsell).";
+    } else if (monthlyRevenue < 1500){
+      advice = "Good early traction. Consider adding a bundle tier and a simple email follow-up sequence.";
+    } else {
+      advice = "Strong potential. Document what’s working and scale ads slowly while protecting profitability.";
+    }
+    $("#dashAdvice").innerHTML =
+      "<b>Quick guidance:</b> " + advice +
+      "<br/><span style='color:#3b5b49; font-size:12px;'>Try: improve conversion from 2% → 3% by tightening your landing page (headline, screenshots, guarantee, FAQs).</span>";
+
+    // Chart
+    drawRevenueChart(monthlyRevenue);
+    // Update resources prompts when inputs change (optional relevance)
+    updatePrompts();
+  }
+
+  function drawRevenueChart(rev){
+    const svg = $("#revChart");
+    const bar = $("#bar");
+    const val = $("#chartValue");
+    const maxLabel = $("#chartMaxLabel");
+
+    // Chart scaling (make a reasonable max)
+    // If rev small, show at least 500 max; otherwise scale to 1.25x revenue, rounded.
+    const minMax = 500;
+    const rawMax = Math.max(minMax, rev * 1.25);
+    const max = roundNice(rawMax);
+
+    maxLabel.textContent = "Max " + money(max);
+
+    const chartW = 680; // x from 40 to 720
+    const chartH = 105; // y from 20 to 125
+    const x0 = 40;
+    const yBase = 125;
+
+    const ratio = max > 0 ? Math.min(1, rev / max) : 0;
+    const w = Math.max(6, chartW * ratio);
+    const h = Math.max(0, chartH * ratio);
+
+    bar.setAttribute("x", x0);
+    bar.setAttribute("width", w.toFixed(2));
+    bar.setAttribute("height", h.toFixed(2));
+    bar.setAttribute("y", (yBase - h).toFixed(2));
+
+    val.textContent = money(rev);
+  }
+
+  function roundNice(n){
+    // round to nice numbers: 500, 1k, 2k, 5k, 10k, 20k, 50k, etc
+    if (n <= 0) return 0;
+    const pow = Math.pow(10, Math.floor(Math.log10(n)));
+    const x = n / pow;
+    let m = 1;
+    if (x <= 1) m = 1;
+    else if (x <= 2) m = 2;
+    else if (x <= 5) m = 5;
+    else m = 10;
+    return m * pow;
+  }
+
+  ["price","traffic","cr","productFormat"].forEach(id=>{
+    $("#" + id).addEventListener("input", calc);
+    $("#" + id).addEventListener("change", calc);
+  });
+
+  // -----------------------------
+  // Build lists (Titles, Blogs)
+  // -----------------------------
+  function makeAccordion(listEl, data, type){
+    listEl.innerHTML = "";
+    data.forEach((d, idx)=>{
+      const wrap = document.createElement("div");
+      wrap.className = "item";
+
+      const head = document.createElement("div");
+      head.className = "itemHead";
+      head.setAttribute("tabindex","0");
+      head.setAttribute("role","button");
+      head.setAttribute("aria-expanded","false");
+
+      const left = document.createElement("div");
+      left.className = "itemLeft";
+
+      const rank = document.createElement("div");
+      rank.className = "rank";
+      rank.textContent = (idx + 1);
+
+      const text = document.createElement("div");
+      text.style.minWidth = "0";
+
+      const title = document.createElement("div");
+      title.className = "itemTitle";
+      title.textContent = d.title;
+
+      const sub = document.createElement("div");
+      sub.className = "itemSub";
+      sub.textContent = "Keyword focus: " + d.keyword;
+
+      text.appendChild(title);
+      text.appendChild(sub);
+
+      left.appendChild(rank);
+      left.appendChild(text);
+
+      const chev = document.createElement("div");
+      chev.className = "chev";
+      chev.textContent = "▾";
+
+      head.appendChild(left);
+      head.appendChild(chev);
+
+      const body = document.createElement("div");
+      body.className = "itemBody";
+
+      const pill1 = document.createElement("span");
+      pill1.className = "pillMini";
+      pill1.innerHTML = "<b>Est. monthly searches (US, rounded):</b>&nbsp;" + num(d.estMonthly);
+
+      const pill2 = document.createElement("span");
+      pill2.className = "pillMini";
+      pill2.innerHTML = "<b>Verify:</b>&nbsp;<a href='https://ahrefs.com/keyword-generator' target='_blank' rel='noopener'>Ahrefs</a>&nbsp;|&nbsp;<a href='https://www.seoreviewtools.com/free-keyword-search-volume-checker/' target='_blank' rel='noopener'>SEOReviewTools</a>";
+
+      const para = document.createElement("p");
+      para.style.margin = "8px 0 0";
+      if (type === "title"){
+        para.innerHTML = "<b>Sales angle:</b> " + escapeHTML(d.angle);
+      } else {
+        para.innerHTML = "<b>Recommended CTA:</b> " + escapeHTML(d.cta);
+      }
+
+      const note = document.createElement("div");
+      note.className = "mutedNote";
+      note.innerHTML =
+        "<b>Practical move:</b> Put the keyword in your Gumroad title and first sentence. Use the same keyword in your hero headline and one image caption.";
+
+      body.appendChild(pill1);
+      body.appendChild(pill2);
+      body.appendChild(para);
+      body.appendChild(note);
+
+      function toggle(){
+        const open = body.style.display === "block";
+        body.style.display = open ? "none" : "block";
+        head.setAttribute("aria-expanded", open ? "false" : "true");
+        chev.textContent = open ? "▾" : "▴";
+      }
+
+      head.addEventListener("click", toggle);
+      head.addEventListener("keydown",(e)=>{
+        if (e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          toggle();
+        }
+      });
+
+      wrap.appendChild(head);
+      wrap.appendChild(body);
+      listEl.appendChild(wrap);
+    });
+  }
+
+  function escapeHTML(str){
+    return String(str)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  makeAccordion($("#titlesList"), digitalProductTitles, "title");
+  makeAccordion($("#blogsList"), blogIdeas, "blog");
+
+  // -----------------------------
+  // Competitors table
+  // -----------------------------
+  function buildCompetitors(){
+    const tb = $("#competitorsTable");
+    tb.innerHTML = "";
+    competitors.forEach((c, i)=>{
+      const tr = document.createElement("tr");
+
+      const td0 = document.createElement("td");
+      td0.textContent = (i+1);
+
+      const td1 = document.createElement("td");
+      td1.innerHTML = "<b>" + escapeHTML(c.name) + "</b>";
+
+      const td2 = document.createElement("td");
+      td2.className = "urlCell";
+      td2.innerHTML = "<a href='" + c.url + "' target='_blank' rel='noopener'>" + c.url + "</a>";
+
+      const td3 = document.createElement("td");
+      td3.textContent = c.notes;
+
+      tr.appendChild(td0);
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+
+      tb.appendChild(tr);
+    });
+  }
+  buildCompetitors();
+
+  // -----------------------------
+  // Domains table
+  // -----------------------------
+  function buildDomains(){
+    const tb = $("#domainsTable");
+    tb.innerHTML = "";
+    domains.forEach((d, i)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + (i+1) + "</td>" +
+        "<td><b>" + escapeHTML(d.brand) + "</b><div class='mutedNote'>Try: " + escapeHTML(d.brand.toLowerCase()) + ".com / .co / .app</div></td>" +
+        "<td>" + escapeHTML(d.bestFor) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  buildDomains();
+
+  // -----------------------------
+  // Checklist table
+  // -----------------------------
+  function buildChecklist(){
+    const tb = $("#checklistTable");
+    tb.innerHTML = "";
+    checklist.forEach((d, i)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + (i+1) + "</td>" +
+        "<td><b>" + escapeHTML(d.action) + "</b></td>" +
+        "<td>" + escapeHTML(d.done) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  buildChecklist();
+
+  // -----------------------------
+  // Resources prompts (dynamic)
+  // -----------------------------
+  function promptHostingerHorizons700(){
+    // ~700 characters (directional). Keep it concise.
+    return "Build a mobile-first personal development digital planner website. Pages: Home (promise + CTA), Product (features + screenshots), Pricing (starter/bundle), About (trust), FAQ, Contact. Features: onboarding ‘Start Here’, downloadable template delivery, email capture (free 1-page tracker), testimonials section, simple blog layout, sticky CTA button, accessibility (keyboard + ARIA). Style: professional clean, dark green + white, bold headings, spacious cards. Add basic analytics hook (GA4 or simple event tracking placeholders) for CTA clicks.";
+  }
+  function promptChatGPTSheet400(){
+    // ~400 characters
+    return "Create a powerful personal development tracker spreadsheet. Tabs: Dashboard, Daily Tracker, Weekly Review, Goals, Habit Tracker, Notes, Settings. Inputs: goals, habits, dates, scores. Outputs: streaks, completion %, weekly totals, charts (line + bar), monthly summary. Formulas: IF/COUNTIF/SUMIFS/AVERAGEIFS, conditional formatting, dropdowns. Add a ‘Clear Data’ button macro placeholder/instructions.";
+  }
+  function ebookOutlineAndGamma(){
+    // Outline (H2/H3) based on broad demand themes + prompt ~300 chars
+    const outline =
+`H2: The Beginner’s Personal Development System
+  H3: Why most people fail (and the fix)
+  H3: One outcome, one habit, one week
+
+H2: Habit Building Made Simple
+  H3: Tiny commitments
+  H3: Streaks, setbacks, resets
+
+H2: Goal Setting (12-Week Sprint)
+  H3: Choose a measurable goal
+  H3: Weekly planning + review
+
+H2: Productivity Without Burnout
+  H3: 3 priorities/day
+  H3: Time blocks for beginners
+
+H2: Reflection + Gratitude
+  H3: Daily prompts
+  H3: Weekly lessons
+
+H2: Templates + How to Use
+  H3: Quick start guide
+  H3: Common mistakes + fixes
+
+H2: Next Steps (Upsell Path)
+  H3: Bundle offer
+  H3: Coaching / premium system`;
+
+    const gammaPrompt = "Design an online-friendly personal development guide with clean sections, worksheets, and callouts. Use a professional dark-green + white theme, big headings, short paragraphs, checklists, and 6–10 worksheet pages. Include a ‘Start Here’ slide and a final CTA slide to buy the planner bundle.";
+    return { outline, gammaPrompt };
+  }
+
+  function webAppPrompt(){
+    // Provide two build options: Hostinger Horizons OR Google Antigravity
+    return `WEB APP OPTION A (Hostinger Horizons):
+Build a simple web app that helps beginners estimate revenue and choose a personal development digital product. Flow: 1) Inputs (price, traffic, conversion) → 2) Live monthly revenue + chart → 3) Idea generator (titles/blog ideas) → 4) Resources (copyable prompts). Include: left-side tab nav (30%) + right content (70%), dark green/white theme, mobile responsive, localStorage save, a “Clear Data” button, and accessibility (keyboard + ARIA).
+
+WEB APP OPTION B (Google Antigravity) — Step-by-step:
+1) Create a new web app project.
+2) Build one-page layout: left nav + right panels.
+3) Add inputs: price, traffic, conversion.
+4) Compute monthly revenue = traffic*30*(cr/100)*price.
+5) Render an SVG bar chart that updates on input.
+6) Add sections: product titles, blog ideas, competitors (links), resources (prompts + copy buttons).
+7) Save user settings in localStorage; include a Clear Data button to reset.
+8) Test on mobile widths and keyboard navigation; add ARIA labels.`;
+  }
+
+  function hostingerLanding500(){
+    // Must include required hostinger link; keep it ~500 chars, simple paragraph
+    return "Create a high-converting landing page for a beginner-friendly personal development digital product (template/planner/journal). Include: strong headline, 3 benefits, who it’s for, what’s included, screenshots gallery, pricing (starter + bundle), FAQ, risk-reversal guarantee, and a sticky ‘Buy Now’ CTA button. Use a professional dark green + white design, large clean typography, mobile-first layout, and a simple analytics placeholder for CTA clicks. Builder: https://bit.ly/3H4W2BF";
+  }
+
+  function updatePrompts(){
+    const format = $("#productFormat").value;
+
+    let title = "Build Instructions + AI Prompt";
+    let text = "";
+    let extra = "";
+    const outlineObj = ebookOutlineAndGamma();
+
+    if (format === "digital_planner" || format === "digital_journal"){
+      title = "Hostinger Horizons Prompt (~700 chars) — Build a Mobile-First Website";
+      text = promptHostingerHorizons700();
+      extra = "\n\nTip: Create a ‘Free Sample’ (one page) to capture emails before the sale.";
+    } else if (format === "spreadsheet"){
+      title = "ChatGPT Prompt (~400 chars) — Generate a Powerful Spreadsheet";
+      text = promptChatGPTSheet400();
+      extra = "\n\nTip: Offer a free ‘lite’ sheet; upsell the full dashboard version.";
+    } else if (format === "ebook" || format === "ai_guide"){
+      title = "Outline (H2/H3) + Gamma Prompt (~300 chars)";
+      text = outlineObj.outline + "\n\nGAMMA PROMPT:\n" + outlineObj.gammaPrompt;
+      extra = "\n\nTip: Add 6–10 worksheet pages and a one-page quick-start checklist.";
+    } else if (format === "web_app"){
+      title = "Web App Build Prompt + Instructions (Horizon OR Google Antigravity)";
+      text = webAppPrompt();
+      extra = "\n\nTip: Use the web app as a lead magnet and sell the templates/bundle inside it.";
+    } else {
+      // fallback
+      title = "Build Instructions + AI Prompt";
+      text = promptHostingerHorizons700();
+    }
+
+    $("#promptTitle").textContent = title;
+    $("#promptText").value = text + extra;
+
+    // Landing prompt always provided (platform includes landing/website instruction requirement)
+    $("#landingText").value = hostingerLanding500();
+  }
+
+  $("#copyPromptBtn").addEventListener("click", ()=> copyText($("#promptText").value));
+  $("#copyLandingBtn").addEventListener("click", ()=> copyText($("#landingText").value));
+
+  // Initialize
+  updatePrompts();
+  calc();
+</script>
+</body>
+</html>
